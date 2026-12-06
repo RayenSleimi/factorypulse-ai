@@ -1,133 +1,147 @@
-# FindMyStage
+# FactoryPulse AI
 
-**Find the right internship. Apply with confidence. Track every step.**
+**Industrial intelligence | Predictive maintenance | Business intelligence**
 
-An interactive internship and end-of-studies project (PFE) platform prototype for students and recruiters in Tunisia, developed as a six-person team project at ESEN Manouba (2026–2027).
+FactoryPulse AI is an end-to-end analytics prototype that combines industrial data analysis, a PostgreSQL data warehouse, machine learning and interactive reporting to identify operating conditions associated with machine failures and support maintenance decisions.
 
-[![Live demo](https://img.shields.io/badge/Live%20demo-Netlify-168b82)](https://findmystage-esen.netlify.app/) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black) ![Scrum](https://img.shields.io/badge/Methodology-Scrum-0052CC)
+![FactoryPulse AI — Power BI dashboard](docs/dashboard-overview.png)
 
-## Live demo
+## Project at a glance
 
-**[Explore FindMyStage →](https://findmystage-esen.netlify.app/)**
+| Indicator | Result |
+| :--- | ---: |
+| Machine observations | 10,000 |
+| Observations with a failure | 339 |
+| Overall failure rate | 3.39% |
+| Data warehouse | 1 fact table + 5 dimensions |
+| ML test set | 2,000 observations |
+| Failures detected on test set | 56 / 68 (82.35% recall) |
 
-The French-language interface includes two demonstration workspaces: **Étudiant** and **Recruteur**. Switch roles to explore the complete application lifecycle. No installation or registration is required.
+## Business objective
 
-> Educational prototype: offers, profiles and initial applications are demonstration data. Use the provided demo CV rather than uploading personal documents.
+Unexpected equipment failures can disrupt production and increase maintenance costs. FactoryPulse AI explores how operating measurements can help maintenance teams identify higher-risk conditions, prioritize inspections and make evidence-based decisions.
 
-## Project overview
+## Architecture
 
-Internship seekers often need to browse scattered listings, remember where they applied and follow up manually. Recruiters, meanwhile, need to organize incoming applications and communicate their decisions.
-
-FindMyStage brings these two journeys together in a single interface:
-
-- **Discover:** browse internships by domain and location, including an interactive map of Tunisia.
-- **Apply:** read detailed offers, submit a PDF CV and receive a dated confirmation.
-- **Track:** consult application status and its history.
-- **Recruit:** publish offers, review applications and CVs, update statuses and close offers.
-
-## Main features
-
-| Student workspace | Recruiter workspace |
-| --- | --- |
-| Search and combined city/domain filters | Publish an internship offer |
-| Interactive geographic exploration | Manage the demo company's offers |
-| Detailed missions, skills, duration and deadline | Review applications by offer |
-| Save favorite offers | Preview and download PDF CVs |
-| Apply using a PDF or a sample CV | Update application status |
-| Track applications and status history | Close offers while retaining existing applications |
-
-The interface also includes a responsive layout, light and dark themes, a theme-aware favicon inspired by Sidi Bou Saïd, pointer-driven visual effects, keyboard-friendly navigation and a demonstration reset option.
-
-## Agile project management
-
-The project was organized using Scrum and Jira, with initial personas, empathy maps, a problem statement, user stories, acceptance criteria, MoSCoW prioritization and an MVP release.
-
-### Product backlog
-
-| Jira ID | User story | MoSCoW | Sprint 1 points |
-| --- | --- | --- | ---: |
-| FMS-4 | View internship offer details | Must | 2 |
-| FMS-5 | Apply for an internship with a CV | Must | 5 |
-| FMS-6 | Track my applications | Must | 3 |
-| FMS-7 | Publish an internship offer | Must | 5 |
-| FMS-8 | Review applications for an offer | Must | 3 |
-| FMS-9 | Update an application status | Must | 3 |
-| FMS-10 | Filter internship offers | Should | — |
-| FMS-11 | Close an internship offer early | Should | — |
-
-The six Must-have stories form the planned MVP and Sprint 1 scope, totaling **21 story points**. The two Should-have features are available in the prototype but remain outside the planned sprint scope unless the Product Owner approves a change.
-
-### Sprint 1
-
-- **Duration:** two weeks (planned: 29 November–13 December 2026).
-- **Goal:** enable students to view internship offers, apply with a CV and track their applications, while recruiters can publish offers and process applications.
-- **Workflow:** `To Do → In Progress → Review → Done`.
-- **Quality process:** each story is checked against its acceptance criteria by a teammate before being marked Done. Prototype evidence and review results are recorded in Jira.
-
-## Acceptance criteria and demo checklist
-
-These are the expected behaviors to verify during sprint review; this table is not a record of completed tests.
-
-| Ticket | Expected behavior |
-| --- | --- |
-| FMS-4 | Offer details show missions, skills, duration, location and deadline. |
-| FMS-5 | A valid PDF (up to 5 MB) creates one application with dated confirmation; invalid, missing or duplicate submissions and closed offers are blocked. |
-| FMS-6 | The student sees their own applications, current statuses and update history. |
-| FMS-7 | A complete offer becomes visible in the catalog; missing required information blocks publication. |
-| FMS-8 | Recruiters can consult the applications and CVs associated with their demo company's offers. |
-| FMS-9 | A status change is recorded with a date and becomes visible in the student workspace in the same browser. |
-| FMS-10 | City and domain filters combine correctly; unmatched searches show an empty-state message. |
-| FMS-11 | Closing an offer blocks new applications while preserving existing dossiers. |
+```mermaid
+flowchart TD
+    A[AI4I 2020 CSV] --> B[PostgreSQL staging table]
+    B --> C[Dimensional data warehouse]
+    C --> D[Power BI dashboard]
+    A --> E[Python and Pandas]
+    E --> F[Scikit-learn preprocessing and training]
+    F --> G[Saved model and evaluation report]
+    G --> H[Streamlit prediction interface]
+    A --> H
+```
 
 ## Technology stack
 
-| Technology | Role |
-| --- | --- |
-| HTML5 | Semantic structure, forms and dialogs |
-| CSS3 | Responsive design, themes, transitions and animations |
-| JavaScript (Vanilla) | Interface rendering, navigation, filtering, validation and recruitment logic |
-| SVG | Interactive map, icons and visual identity |
-| LocalStorage | Browser-local catalog, application metadata and preferences |
-| IndexedDB | Browser-local PDF CV storage |
-| GitHub | Source code versioning and documentation |
-| Netlify | Public static website hosting |
-| Jira | Backlog, MVP, sprint planning and team workflow |
+| Technology | Purpose |
+| :--- | :--- |
+| Python & Pandas | Data analysis, feature selection and preparation |
+| PostgreSQL & SQL | Data storage, transformations and dimensional modeling |
+| Scikit-learn | Classification pipeline, training and evaluation |
+| Joblib | Model serialization and loading |
+| Streamlit | Interactive analysis and individual predictions |
+| Power BI & DAX | KPIs, analytical visuals and risk matrix |
+| Git & GitHub | Version control and project documentation |
+
+## Data warehouse
+
+The `dw` schema follows a star schema at the grain of one machine observation.
+
+**Fact table:** `fact_machine_observation`
+
+| Dimension | Analytical role |
+| :--- | :--- |
+| `dim_product` | Product identity and type (L, M, H) |
+| `dim_tool_wear_band` | Tool wear intervals |
+| `dim_speed_band` | Rotational speed intervals |
+| `dim_torque_band` | Torque intervals |
+| `dim_temperature_gap_band` | Process-to-air temperature difference intervals |
+
+## Machine learning
+
+The binary classifier uses logistic regression with balanced class weights to address the imbalance between normal and failure observations. The pipeline applies one-hot encoding to product type and standard scaling to numerical measurements.
+
+Inputs: product type, air temperature, process temperature, rotational speed, torque and tool wear. The target is `Machine failure`. Data is split into 80% training and 20% testing using stratification and a fixed random seed of 42.
+
+### Evaluation
+
+Results from the saved `reports/confusion_matrix.csv`:
+
+| Actual condition | No alert | Alert |
+| :--- | ---: | ---: |
+| No failure | 1,593 | 339 |
+| Failure | 12 | 56 |
+
+| Metric | Value |
+| :--- | ---: |
+| Recall (failure class) | 82.35% |
+| Precision (failure class) | 14.18% |
+| Accuracy | 82.45% |
+
+The model detects most failure cases in the test set but produces many false alerts. Accuracy alone is misleading for this imbalanced dataset. Future improvements could evaluate precision-recall curves, tune the decision threshold and compare alternative models against a baseline.
+
+## Power BI dashboard
+
+The dashboard provides three headline KPIs, a product type filter and four analytical views: failure rates by tool wear, temperature gap and product type, plus a rotational speed × torque risk matrix.
+
+### Selected findings
+
+- Tool wear of 200 minutes or more is associated with a 15.36% observed failure rate.
+- Temperature differences below 9 K are associated with a 10.24% observed failure rate.
+- Low rotational speed combined with torque of at least 50 Nm shows a 16.30% observed failure rate.
+
+These are descriptive associations in the dataset, not proof of causation.
 
 ## Run locally
 
-Download the repository using **Code → Download ZIP**, extract it and open `index.html` in a modern browser.
+From the repository root, install the Python dependencies and launch the application:
 
-The complete application is contained in one standalone file, with HTML, CSS and JavaScript embedded. No build tools, external database or package installation are needed. The hosted HTTPS demo is recommended for consistent browser storage behavior.
-
-```text
-FindMyStage/
-├── index.html    # Complete interactive prototype
-└── README.md     # Project documentation
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-## Suggested demonstration flow
+The application displays failure-rate analysis, the saved evaluation matrix and a form for testing an individual prediction.
 
-1. Explore the Tunisia map and combine the location and domain filters.
-2. Open an internship offer, read its details and apply using the demo CV.
-3. Open the student application tracking page.
-4. Switch to the recruiter workspace and review an application for an owned offer.
-5. Change its status and return to the student workspace to verify the update.
-6. Publish a new offer or close an existing one to demonstrate offer management.
+To regenerate the trained model and its evaluation report:
 
-Use an offer owned by the demo recruiter when demonstrating the full student-to-recruiter workflow. All steps should be performed in the same browser and site origin.
+```powershell
+python scripts/train_model.py
+```
 
-## Scope and limitations
+For the database and Power BI workflow:
 
-FindMyStage is a functional front-end prototype, not a production recruitment service. It simulates student and recruiter roles without real authentication or server-side access control. Data and uploaded PDFs remain in browser-local storage and are not synchronized across devices or users. A public deployment does not create a shared database. Resetting the demo clears local changes.
+1. Run `sql/01_create_database.sql` in PostgreSQL and connect to `factorypulse`.
+2. Run `sql/02_machine_observations.sql`, then import `data/raw/ai4i2020.csv` into `public.machine_observations` (CSV header enabled; columns in source order).
+3. Run SQL scripts `03` through `08` in numerical order.
+4. Open `powerbi/FactoryPulse.pbix` in Power BI Desktop. Update the PostgreSQL connection settings and credentials for your local environment before refreshing the data.
 
-Potential future improvements include secure authentication, a shared backend and database, server-side access control, real company accounts, notifications and privacy-compliant document handling.
+## Repository structure
 
-## Academic context
+```text
+factorypulse-ai/
+├── app.py                 # Streamlit application
+├── data/raw/              # Source dataset and attribution
+├── docs/                  # Dashboard screenshot
+├── models/                # Saved classifier
+├── powerbi/               # Power BI report
+├── reports/               # Model evaluation results
+├── scripts/               # Analysis, preparation and training
+├── sql/                   # PostgreSQL and warehouse scripts
+├── requirements.txt       # Python dependencies
+└── README.md
+```
 
-- **Institution:** ESEN Manouba — École Supérieure d'Économie Numérique
-- **Module:** Gestion de Projet / Project Management
-- **Academic year:** 2026–2027
-- **Team:** six students
-- **Methodology:** Agile Scrum
+## Dataset and limitations
 
-Built as an academic team project to demonstrate the journey from user needs and backlog refinement to an interactive prototype and sprint validation.
+Source: [AI4I 2020 Predictive Maintenance Dataset — UCI Machine Learning Repository](https://doi.org/10.24432/C5HS5C), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The dataset is synthetic. This project is an educational prototype, not a validated production maintenance system or a forecast of when a machine will fail. Real-world deployment would require representative industrial data, operational validation and ongoing model monitoring.
+
+---
+
+**Portfolio version — Rayen Sleimi** | Business Intelligence & Data Analytics
